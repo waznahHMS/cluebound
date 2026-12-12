@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Abstract illustrated laboratory circuit and energy transfer">
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h28v28" fill="none" stroke="#c7ae94" stroke-opacity=".15"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#38251f"/><stop offset="1" stop-color="#211612"/></linearGradient></defs>
+<rect width="640" height="300" fill="url(#bg)"/><rect width="640" height="300" fill="url(#grid)"/>
+<path d="M140 180V78h172m83 0h105v102H395m-83 0H140" fill="none" stroke="#c18a60" stroke-width="4"/><rect x="305" y="58" width="95" height="40" rx="5" fill="#d9c5aa" stroke="#a85e37" stroke-width="3"/><path d="M323 78h16m8-8v16m16-8h16" stroke="#38251f" stroke-width="3"/>
+<circle cx="352" cy="180" r="45" fill="#f6f0e6" stroke="#c18a60" stroke-width="5"/><path d="M337 157l-14 27h22l-10 25 30-34h-21l10-18Z" fill="#a85e37"/>
+<g stroke="#d9c5aa" stroke-width="2" opacity=".65"><path d="M352 115v-15m65 80h17m-82 64v13m-65-77h-15"/></g><g fill="#d9c5aa" font-family="monospace" font-size="12" letter-spacing="3"><text x="32" y="266">LAB / ENERGY</text><text x="493" y="38">FILE 002</text></g>
+</svg>
