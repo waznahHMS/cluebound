@@ -1,7 +1,7 @@
 import { findCase } from './cases.js';
 export const VERSION = 1;
 export const XP_PER_CLUE = 40;
-export const blank = () => ({version:VERSION, active:null, completed:{}, earned:{}});
+export const blank = () => ({version:VERSION, active:null, completed:{}, earned:{}, labs:{}, journal:{}});
 export function start(state,id) {
   if (!findCase(id)) return state;
   return {...state, active:{id, stage:0, unlocked:[], phase:'question', wrong:0, hints:0}};
@@ -52,6 +52,12 @@ export function normalize(raw) {
     const expected=a.phase==='question'?a.stage:a.phase==='clue'?a.stage+1:c.stages.length;
     const ids=c.stages.slice(0,expected).map(q=>q.evidence.id);
     if (ids.length===a.unlocked.length && ids.every(id=>a.unlocked.includes(id))) s.active={id:c.id,stage:a.stage,phase:a.phase,unlocked:ids,wrong:Math.max(0,Number(a.wrong)||0),hints:Math.max(0,Number(a.hints)||0)};
+  }
+  for (const [id,r] of Object.entries(raw.labs||{})) {
+    if (findCase(id) && r && typeof r==='object') s.labs[id]={order:r.order===true,match:r.match===true};
+  }
+  for (const [id,note] of Object.entries(raw.journal||{})) {
+    if (findCase(id) && typeof note==='string') s.journal[id]=note.slice(0,2000);
   }
   return s;
 }
