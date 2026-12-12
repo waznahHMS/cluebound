@@ -8,3 +8,13 @@ test('correct answers unlock one badge each and guard against repeat',()=>{let r
 test('premature verdict blocked',()=>assert.equal(verdict(start(blank(),id),1,[],'example').status,'invalid'));
 test('all three clues required; wrong verdict can retry',()=>{const s=play(blank());assert.equal(xp(s),120);assert.equal(verdict(s,0,['e1','e2','e3'],'Reason').status,'retry');assert.equal(verdict(s,1,['e1'],'Reason').status,'retry');assert.equal(verdict(s,1,['e1','e2','e3'],' ').status,'incomplete');const r=verdict(s,1,['e1','e2','e3'],'Evidence supports the conclusion.');assert.equal(r.status,'closed');assert.ok(r.state.completed[id]);assert.equal(xp(play(r.state)),120)});
 test('save data normalizes, corrupt or invalid phase is rejected',()=>{const s=play(blank());assert.deepEqual(normalize(JSON.parse(JSON.stringify(s))),s);assert.deepEqual(normalize({version:0}),blank());assert.equal(normalize({...s,active:{...s.active,unlocked:[]}}).active,null)});
+test('two cases keep separate XP and completion records; existing v1 saves remain valid',()=>{
+ const first=verdict(play(blank()),1,['e1','e2','e3'],'History explanation').state;
+ assert.equal(xp(first),120);
+ const second=[0,1,2].reduce((s,i)=>advance(answer(s,i).state),start(first,'vanishing-energy'));
+ assert.equal(xp(second),240);
+ const done=verdict(second,1,['e1','e2','e3'],'Energy transfers into heat, light and motion.').state;
+ assert.equal(Object.keys(done.completed).length,2);
+ assert.deepEqual(normalize(JSON.parse(JSON.stringify(done))),done);
+ assert.equal(normalize(JSON.parse(JSON.stringify(first))).completed[id].reason,'History explanation');
+});
