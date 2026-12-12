@@ -1,3 +1,5 @@
+import {readDocumentCases} from './document-case.js';
+import { energyCase } from './case-energy.js';
 // Add cases with unique IDs and evidence IDs. No external API is required.
 export const cases = [
   {
@@ -26,6 +28,10 @@ export const cases = [
     verdict:{question:'What best explains the escalation?', choices:['The assassination alone caused the war.','A local trigger interacted with alliances, mobilization and tensions.','The war began because all states agreed to fight.'],correct:1,required:['e1','e2','e3'],feedback:'The immediate trigger does not explain the whole process. Revisit the alliance and mobilization evidence.', explanation:'The assassination triggered the July Crisis, while alliance commitments, mobilization and tensions contributed to its escalation.'},
     sourceNote:'Curated learning summary. The text is a simplified synthesis, not a primary-source quotation.',
     reading:[{label:'Imperial War Museums — 4 August 1914 factsheet',url:'https://www.iwm.org.uk/sites/default/files/press-release/4_August_1914_Factsheet.pdf'},{label:'Annika Mombauer — July Crisis 1914 (International Encyclopedia of the First World War)',url:'https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959198/pdf/1914-1918-Online-july_crisis_1914-2017-01-06.pdf'}]
-  }
+  },
+  energyCase,
+  ...readDocumentCases()
 ];
 export const findCase = id => cases.find(c => c.id === id);
+
+export function registerCase(c){if(!findCase(c.id))cases.push(c);return findCase(c.id);}
