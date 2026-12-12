@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {blank,start,answer,advance,normalize,xp,verdict} from '../src/engine.js';
+import {findCase} from '../src/cases.js';
+import {findLab,available,markLab,labCount} from '../src/lab.js';
+for (const id of ['road-to-war','vanishing-energy']) test(id+' lab: unlock, retry, solve, persist, replay without XP duplication',()=>{
+ const c=findCase(id),l=findLab(id);
+ const initial=start(blank(),id);
+ assert.equal(available(initial,c),false);
+ assert.equal(markLab(initial,c,'order',l.order).ok,false);
+ let s=c.stages.reduce((state,q)=>advance(answer(state,q.correct).state),initial);
+ assert.equal(available(s,c),true);
+ assert.equal(markLab(s,c,'order',[...l.order].reverse()).ok,false);
+ assert.equal(markLab(s,c,'match',{e1:'bad'}).ok,false);
+ s=markLab(s,c,'order',l.order).state;
+ assert.equal(labCount(s),0);
+ s=markLab(s,c,'match',l.matches).state;
+ assert.equal(labCount(s),1);
+ assert.equal(xp(s),120);
+ s=markLab(s,c,'match',l.matches).state;
+ assert.equal(labCount(s),1);
+ s=normalize({...s,journal:{[id]:'A useful clue.'}});
+ assert.equal(s.journal[id],'A useful clue.');
+ assert.equal(labCount(s),1);
+ s=verdict(s,c.verdict.correct,c.verdict.required,'A reasoned conclusion').state;
+ assert.equal(s.active.phase,'closed');
+ assert.equal(available(s,c),true);
+ s=start(s,id);
+ assert.equal(labCount(s),1);
+ assert.equal(xp(s),120);
+});
+test('old saved progress normalizes to empty new fields',()=>{
+ const old={version:1,active:null,completed:{},earned:{}};
+ assert.deepEqual(normalize(old).labs,{});
+ assert.deepEqual(normalize(old).journal,{});
+});
