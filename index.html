@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#38251F">
+<meta name="description" content="Cluebound: turn revision into evidence-led investigations.">
+<title>Cluebound — Don't memorize. Investigate.</title>
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a href="#welcome" aria-label="Cluebound home"><img class="logo" src="./assets/logo.png" alt="Cluebound"></a>
+  <span class="wordmark-note">A FIELD GUIDE TO LEARNING</span>
+  <div class="top-right"><span id="xp" class="pill">0 XP</span><span class="pill guest">Guest detective</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <p class="eyebrow">WORKSPACE</p>
+  <nav aria-label="Main navigation" id="nav">
+    <a href="#library" data-nav="library"><span>01</span> Case library</a>
+    <a href="#investigate" data-nav="investigate"><span>02</span> Investigation</a>
+    <a href="#evidence" data-nav="evidence"><span>03</span> Evidence board</a>
+    <a href="#progress" data-nav="progress"><span>04</span> My progress</a>
+  </nav>
+  <div id="active-case"></div>
+  <p class="attribution">Built by Case Closed</p>
+</aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<footer><span>CLUEBOUND / THE STUDY ARCHIVE</span><span>AENOX SPRINT #02 — BORING IS DEAD</span></footer>
+<noscript>Cluebound requires JavaScript to play.</noscript>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
