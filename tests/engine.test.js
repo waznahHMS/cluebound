@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {blank,start,answer,hint,advance,verdict,xp,normalize} from '../src/engine.js';
+const id='road-to-war';
+const play=initial=>[0,1,2].reduce((s,i)=>advance(answer(s,i).state),start(initial,id));
+test('incorrect answer does not unlock evidence; hint increments',()=>{let s=start(blank(),id);s=hint(s);let r=answer(s,1);assert.equal(r.status,'wrong');assert.equal(r.state.active.hints,1);assert.equal(r.state.active.wrong,1);assert.equal(xp(r.state),0)});
+test('correct answers unlock one badge each and guard against repeat',()=>{let r=answer(start(blank(),id),0);assert.equal(r.xp,40);assert.equal(answer(r.state,0).status,'invalid');assert.equal(xp(r.state),40)});
+test('premature verdict blocked',()=>assert.equal(verdict(start(blank(),id),1,[],'example').status,'invalid'));
+test('all three clues required; wrong verdict can retry',()=>{const s=play(blank());assert.equal(xp(s),120);assert.equal(verdict(s,0,['e1','e2','e3'],'Reason').status,'retry');assert.equal(verdict(s,1,['e1'],'Reason').status,'retry');assert.equal(verdict(s,1,['e1','e2','e3'],' ').status,'incomplete');const r=verdict(s,1,['e1','e2','e3'],'Evidence supports the conclusion.');assert.equal(r.status,'closed');assert.ok(r.state.completed[id]);assert.equal(xp(play(r.state)),120)});
+test('save data normalizes, corrupt or invalid phase is rejected',()=>{const s=play(blank());assert.deepEqual(normalize(JSON.parse(JSON.stringify(s))),s);assert.deepEqual(normalize({version:0}),blank());assert.equal(normalize({...s,active:{...s.active,unlocked:[]}}).active,null)});
