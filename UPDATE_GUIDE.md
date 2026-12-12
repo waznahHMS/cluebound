@@ -1,21 +1,17 @@
-# Cluebound V2 — update guide
+# Cluebound — Document Detective update
 
-This is a local source update, not a live GitHub commit.
+Complete project source, including both curated cases, the interactive Evidence Lab, mastery badges and field notebook. This is not a patch. Commit or back up teammate work before merging.
 
-## Upgrade the existing repository
-Back up or commit current team work first. Apply the changed files from the patch, preserving folder paths. If Hashir has edited any of the same files, compare/merge the changes before replacing them.
+## Run:
+Extract the ZIP, open the folder in VS Code and use Live Server, or run `node server.js` and open http://localhost:8080. (No npm installation needed.)
 
-- New: `.nojekyll`, `src/theme.js`, `src/polish.css`, `src/case-energy.js`, `assets/logo-light.png`, `assets/cases/*.svg`.
-- Updated: `index.html`, `src/app.js`, `src/cases.js`, `README.md`, `server.js` and two test files.
-- Keep all other existing files.
+## Try:
+1. Open Case library → Import a document.
+2. Download the included sample PDF, then upload it; alternatively use a public HTTPS PDF link or pasted study text.
+3. Click Generate case preview, check the questions and save the case.
+4. Play it like the other cases, collect the three original source excerpts and submit your verdict.
 
-Commit after reviewing the diff. Ensure Settings > Pages publishes from main / (root), then wait for the deployment. Open https://waznahhms.github.io/closebound/index.html if a cached root page is still visible.
+## Limits:
+Direct public links require the source host's CORS permission. File uploads are the fallback. Only text-based PDFs (not image-only scans), up to 12 MB and 20 pages, and ten local imported cases. Generated questions reproduce source terms, not AI-generated subject analysis. Review the output. Existing curated case labs remain intact. Imported cases are local snapshots, not cloud-shared or live refreshed.
 
-## Check
-1. Open both subjects in the library.
-2. Test light/dark switching, search and subject filters.
-3. Play each case and verify that XP totals 240 across both without replay duplication.
-4. Reload after the first clue and resume.
-5. Test on a narrow screen and verify navigation and text fit.
-
-No backend, AI service, API keys or npm installation needed. Old game progress remains in the same browser storage key.
+Bundled PDF.js and license are under vendor/pdfjs. Keep both .mjs files and serve via HTTP(S).
